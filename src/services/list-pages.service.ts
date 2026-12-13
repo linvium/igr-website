@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   pickLocaleString,
   pickLocaleText,
   pickLocaleBlocks,
@@ -66,7 +66,7 @@ export interface NewsListPageConfig {
 export async function getNewsListPageConfig(
   lang: Language,
 ): Promise<NewsListPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     featuredLabel?: { text?: LocaleObj };
@@ -180,7 +180,7 @@ export interface CentersListPageConfig {
 export async function getCentersListPageConfig(
   lang: Language,
 ): Promise<CentersListPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     learnMoreButton?: { text?: LocaleObj };
@@ -350,7 +350,7 @@ export function getProjectsServicesNavItems(
 export async function getProjectsListPageConfig(
   lang: Language,
 ): Promise<ProjectsListPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     searchPlaceholderLabel?: { text?: LocaleObj };
@@ -551,7 +551,7 @@ export interface GalleryListPageConfig {
 export async function getGalleryListPageConfig(
   lang: Language,
 ): Promise<GalleryListPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     viewAlbumButton?: { text?: LocaleObj };
@@ -638,7 +638,7 @@ export interface ContactPageConfig {
 export async function getContactPageConfig(
   lang: Language,
 ): Promise<ContactPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     addressLabel?: { text?: LocaleObj };

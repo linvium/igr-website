@@ -1,4 +1,4 @@
-import { sanityClient, pickLocaleString, pickLocaleText, pickLocaleBlocks } from '@/lib/sanity';
+import { sanityFetch, pickLocaleString, pickLocaleText, pickLocaleBlocks } from '@/lib/sanity';
 import type { Language } from '@/lib/lang';
 
 type LocaleObj = { en?: string; sr?: string; srCyr?: string } | null;
@@ -237,7 +237,7 @@ export function getAboutNavItems(
 import { urlForImage } from '@/lib/sanity';
 
 export async function getAboutPageConfig(lang: Language): Promise<AboutPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     learnMoreButton?: { text?: LocaleObj };

@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -116,7 +116,7 @@ function mapNews(raw: SanityNews, lang: Language): News {
 }
 
 export async function getAllNews(lang: Language): Promise<News[]> {
-  const raw = await sanityClient.fetch<SanityNews[]>(NEWS_QUERY);
+  const raw = await sanityFetch<SanityNews[]>(NEWS_QUERY);
   return (raw ?? []).map((n) => mapNews(n, lang));
 }
 
@@ -124,7 +124,7 @@ export async function getNewsBySlug(
   slug: string,
   lang: Language,
 ): Promise<News | null> {
-  const raw = await sanityClient.fetch<SanityNews | null>(NEWS_BY_SLUG_QUERY, {
+  const raw = await sanityFetch<SanityNews | null>(NEWS_BY_SLUG_QUERY, {
     slug,
   });
   if (!raw) return null;
@@ -158,7 +158,7 @@ export async function getRelatedNews(
 ): Promise<News[]> {
   const ids = newsItem.relatedNews;
   if (!ids?.length) return [];
-  const raw = await sanityClient.fetch<SanityNews[]>(NEWS_BY_IDS_QUERY, {
+  const raw = await sanityFetch<SanityNews[]>(NEWS_BY_IDS_QUERY, {
     ids,
   });
   return (raw ?? []).map((n) => mapNews(n, lang));

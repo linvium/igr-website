@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -73,7 +73,7 @@ function mapCenter(raw: SanityCenter, lang: Language): Center {
 }
 
 export async function getAllCenters(lang: Language): Promise<Center[]> {
-  const raw = await sanityClient.fetch<SanityCenter[]>(CENTERS_QUERY);
+  const raw = await sanityFetch<SanityCenter[]>(CENTERS_QUERY);
   return (raw ?? []).map((c) => mapCenter(c, lang));
 }
 
@@ -81,7 +81,7 @@ export async function getCenterBySlug(
   slug: string,
   lang: Language,
 ): Promise<Center | null> {
-  const raw = await sanityClient.fetch<SanityCenter | null>(
+  const raw = await sanityFetch<SanityCenter | null>(
     CENTER_BY_SLUG_QUERY,
     { slug },
   );

@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -123,7 +123,7 @@ function mapProject(raw: SanityProject, lang: Language): Project {
 }
 
 export async function getAllProjects(lang: Language): Promise<Project[]> {
-  const raw = await sanityClient.fetch<SanityProject[]>(PROJECTS_QUERY);
+  const raw = await sanityFetch<SanityProject[]>(PROJECTS_QUERY);
   const list = raw ?? [];
   if (typeof window !== 'undefined' && list.length === 0) {
     console.warn(
@@ -137,7 +137,7 @@ export async function getProjectBySlug(
   slug: string,
   lang: Language,
 ): Promise<Project | null> {
-  const raw = await sanityClient.fetch<SanityProject | null>(
+  const raw = await sanityFetch<SanityProject | null>(
     PROJECT_BY_SLUG_QUERY,
     { slug },
   );
@@ -163,7 +163,7 @@ const PUBLICATION_DOCS_QUERY = `*[_type == "project"] {
 export async function getPublicationDocuments(
   lang: Language,
 ): Promise<PublicationDocument[]> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     documents?: Array<{
       titleLabel?: { en?: string; sr?: string; srCyr?: string } | null;
       fileUrl?: string | null;

@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -193,7 +193,7 @@ export async function getHomePageData(lang: Language): Promise<HomePageData> {
     allCenters,
     allAlbums,
   ] = await Promise.all([
-    sanityClient.fetch<SanityHomePage | null>(HOMEPAGE_QUERY),
+    sanityFetch<SanityHomePage | null>(HOMEPAGE_QUERY),
     getAboutPageConfig(lang),
     getOrgActivitiesPageConfig(lang),
     getProjectsListPageConfig(lang),
