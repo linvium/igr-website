@@ -2,7 +2,17 @@ import { Header, Footer } from '@/components/layout';
 import { SiteSettingsProvider } from '@/contexts/SiteSettingsContext';
 import { getSiteSettings } from '@/services/site-settings.service';
 import { getLanguage } from '@/lib/lang';
+import { supportedLanguages } from '@/lib/lang';
 import type { Language } from '@/lib';
+
+// ISR: every page under /[lang] is rendered once and served from cache.
+// It is re-rendered at most once per hour, or immediately when Sanity
+// calls /api/revalidate after a publish (see src/app/api/revalidate/route.ts).
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return supportedLanguages.map((lang) => ({ lang }));
+}
 
 export default async function LangLayout({
   children,

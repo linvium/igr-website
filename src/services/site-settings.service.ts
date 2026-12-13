@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -210,7 +210,7 @@ const SITE_SETTINGS_QUERY = `coalesce(*[_id == "siteSettings"][0], *[_type == "s
 }`;
 
 export async function getSiteSettings(lang: Language): Promise<SiteSettings> {
-  const raw = await sanityClient.fetch<SanitySiteSettings | null>(
+  const raw = await sanityFetch<SanitySiteSettings | null>(
     SITE_SETTINGS_QUERY,
   );
   if (!raw) {

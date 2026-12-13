@@ -33,6 +33,12 @@ function getSectionBySlug(
   }
 }
 
+// Empty list = nothing is built up front, but each slug is cached after its
+// first visit (ISR) instead of being re-rendered on every request.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: {

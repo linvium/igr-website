@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -94,7 +94,7 @@ export function mapGalleryAlbumFromSanity(
 export async function getAllGalleryAlbums(
   lang: Language,
 ): Promise<GalleryAlbum[]> {
-  const raw = await sanityClient.fetch<SanityGalleryAlbum[]>(ALBUMS_QUERY);
+  const raw = await sanityFetch<SanityGalleryAlbum[]>(ALBUMS_QUERY);
   return (raw ?? []).map((a) => mapAlbum(a, lang));
 }
 
@@ -102,7 +102,7 @@ export async function getGalleryAlbumBySlug(
   slug: string,
   lang: Language,
 ): Promise<GalleryAlbum | null> {
-  const raw = await sanityClient.fetch<SanityGalleryAlbum | null>(
+  const raw = await sanityFetch<SanityGalleryAlbum | null>(
     ALBUM_BY_SLUG_QUERY,
     { slug },
   );

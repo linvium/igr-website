@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 import type { Language } from './lang';
@@ -6,10 +7,12 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'zqdw4srh';
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
 const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2024-01-01';
 
-// Use CDN only in production when explicitly enabled (skip CDN to avoid stale empty results)
+// API CDN is ON by default in production: reads then count against the API CDN quota
+// (1M/month) instead of the much smaller uncached API quota (250k/month).
+// Set NEXT_PUBLIC_SANITY_USE_CDN=false only for debugging.
 const useCdn =
   process.env.NODE_ENV === 'production' &&
-  process.env.NEXT_PUBLIC_SANITY_USE_CDN === 'true';
+  process.env.NEXT_PUBLIC_SANITY_USE_CDN !== 'false';
 
 export const sanityClient = createClient({
   projectId,
@@ -17,6 +20,30 @@ export const sanityClient = createClient({
   apiVersion,
   useCdn,
 });
+
+// React `cache` exists only in the server (RSC) build; fall back to a passthrough elsewhere.
+type AnyFn = (...args: never[]) => unknown;
+const reactCache = (React as unknown as { cache?: <F extends AnyFn>(fn: F) => F })
+  .cache;
+const dedupe: <F extends AnyFn>(fn: F) => F =
+  typeof reactCache === 'function' ? reactCache : (fn) => fn;
+
+const fetchDeduped = dedupe(
+  (query: string, paramsKey: string): Promise<unknown> =>
+    sanityClient.fetch(query, JSON.parse(paramsKey)),
+);
+
+/**
+ * Use this instead of `sanityClient.fetch` for all reads.
+ * Identical query + params within one server render (layout, generateMetadata, page)
+ * result in a single request to Sanity instead of one per caller.
+ */
+export function sanityFetch<T>(
+  query: string,
+  params: Record<string, unknown> = {},
+): Promise<T> {
+  return fetchDeduped(query, JSON.stringify(params)) as Promise<T>;
+}
 
 export const imageBuilder = createImageUrlBuilder({ projectId, dataset });
 

@@ -1,5 +1,5 @@
 import {
-  sanityClient,
+  sanityFetch,
   urlForImage,
   pickLocaleString,
   pickLocaleText,
@@ -228,7 +228,7 @@ export function getOrgActivitiesNavItems(
 export async function getOrgActivitiesPageConfig(
   lang: Language,
 ): Promise<OrgActivitiesPageConfig> {
-  const raw = await sanityClient.fetch<{
+  const raw = await sanityFetch<{
     titleLabel?: { text?: LocaleObj };
     description?: LocaleObj;
     learnMoreButton?: { text?: LocaleObj };
