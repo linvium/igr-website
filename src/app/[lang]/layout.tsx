@@ -1,8 +1,8 @@
 import { Header, Footer } from '@/components/layout';
 import { SiteSettingsProvider } from '@/contexts/SiteSettingsContext';
 import { getSiteSettings } from '@/services/site-settings.service';
-import { getLanguage } from '@/lib/lang';
-import { supportedLanguages } from '@/lib/lang';
+import { notFound } from 'next/navigation';
+import { isValidLanguage, supportedLanguages } from '@/lib/lang';
 import type { Language } from '@/lib';
 
 // ISR: every page under /[lang] is rendered once and served from cache.
@@ -22,7 +22,11 @@ export default async function LangLayout({
   params: Promise<{ lang: string }>;
 }) {
   const resolvedParams = await params;
-  const lang = getLanguage(resolvedParams.lang as Language);
+  // Unknown first segment (/wp-login.php, /.env, /xyz ...) is a 404, not the
+  // homepage in the default language. Scanners probing such paths used to
+  // trigger a full homepage render (11+ Sanity queries) for every hit.
+  if (!isValidLanguage(resolvedParams.lang)) notFound();
+  const lang: Language = resolvedParams.lang;
   const siteSettings = await getSiteSettings(lang);
 
   return (
